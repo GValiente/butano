@@ -4,10 +4,6 @@
 #---------------------------------------------------------------------------------------------------------------------
 LIBS        := -lgcc -lstdc++ $(USERLIBS)
 
-ifeq ($(strip $(AUDIOBACKEND)),aas)
-	LIBS		+=	-lAAS
-endif
-
 #---------------------------------------------------------------------------------------------------------------------
 # List of directories containing libraries, this must be the top level containing include and lib directories:
 #---------------------------------------------------------------------------------------------------------------------
@@ -40,6 +36,10 @@ BNSOURCES	:=	$(LIBBUTANOABS)/src $(LIBBUTANOABS)/hw/src \
 ifeq ($(strip $(AUDIOBACKEND)),maxmod)
 	BNSOURCES	+=	$(LIBBUTANOABS)/hw/3rd_party/maxmod/src/core \
 					$(LIBBUTANOABS)/hw/3rd_party/maxmod/src/gba
+endif
+
+ifeq ($(strip $(AUDIOBACKEND)),aas)
+	BNSOURCES	+=	$(LIBBUTANOABS)/hw/3rd_party/aas/src
 endif
 
 ifeq ($(strip $(DMGAUDIOBACKEND)),default)

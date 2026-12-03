@@ -38,7 +38,9 @@ struct AAS_Channel {
 extern struct AAS_Channel AAS_channels[16] AAS_IN_EWRAM;
 extern AAS_u32 AAS_mix_buffer[640] AAS_IN_EWRAM;
 
-#define AAS_INIT_BRANCH void (*ptr2Function)();
+// Build fix:
+// #define AAS_INIT_BRANCH void (*ptr2Function)();
+#define AAS_INIT_BRANCH void (*ptr2Function)(signed char*, struct AAS_Channel*, int);
 #define AAS_BRANCH(a, b...)                                                    \
   ({                                                                           \
     ptr2Function = a;                                                          \

@@ -106,8 +106,12 @@ namespace
     {
         constexpr int spatial = BN_CFG_AUDIO_STEREO ? AAS_CONFIG_SPATIAL_STEREO : AAS_CONFIG_SPATIAL_MONO;
         constexpr int dynamic = BN_CFG_AUDIO_DYNAMIC_MIXING ? AAS_CONFIG_DYNAMIC_ON : AAS_CONFIG_DYNAMIC_OFF;
+        constexpr int max_channels = BN_CFG_AUDIO_MAX_MUSIC_CHANNELS + BN_CFG_AUDIO_MAX_SOUND_CHANNELS;
+        constexpr int channels_config =
+                max_channels <= 4 ? AAS_CONFIG_CHANS_4 :
+                max_channels <= 8 ? AAS_CONFIG_CHANS_8_LOUD : AAS_CONFIG_CHANS_16_LOUD;
 
-        [[maybe_unused]] int error_code = AAS_SetConfig(mix_length, AAS_CONFIG_CHANS_8, spatial, dynamic);
+        [[maybe_unused]] int error_code = AAS_SetConfig(mix_length, channels_config, spatial, dynamic);
         BN_BASIC_ASSERT(! error_code, "AAS_SetConfig call failed: ", error_code);
     }
 

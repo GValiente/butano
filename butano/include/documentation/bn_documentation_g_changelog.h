@@ -12,9 +12,10 @@
  * @tableofcontents
  *
  *
- * @section changelog_21_10_2 21.10.2 (next release)
+ * @section changelog_21_11_0 21.11.0 (next release)
  *
- * Games credits improved.
+ * * <a href="https://github.com/stuij/apex-audio-system">AAS</a> supports up to 16 channels.
+ * * Games credits improved.
  *
  *
  * @section changelog_21_10_1 21.10.1

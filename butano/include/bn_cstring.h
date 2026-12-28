@@ -53,6 +53,8 @@ namespace bn
      * @param bytes Number of bytes to examine.
      * @return `0` if all bytes of the two buffers are equal, a positive value if the first differing byte
      * in the first buffer is greater than the corresponding byte in the second buffer and otherwise a negative value.
+     *
+     * @ingroup std
      */
     [[nodiscard]] int memcmp(const void* first, const void* second, int bytes);
 }

@@ -132,6 +132,12 @@
               int bytes)</span>
             </dt>
             <dd>Copies the value <code>0</code> into each of the first given bytes of the object pointed to by destination.</dd>
+            <dt>
+              <span class="m-doc-wrap-bumper">auto <a href="#gab26d7e96749023ccc803a4b214076e11" class="m-doc">memcmp</a>(</span><span class="m-doc-wrap">const void* first,
+              const void* second,
+              int bytes) -&gt; int</span>
+            </dt>
+            <dd>Lexicographically compares the two given memory buffers.</dd>
           </dl>
         </section>
         <section>
@@ -317,6 +323,40 @@
                   <td>Number of bytes to clear.</td>
                 </tr>
               </tbody>
+            </table>
+          </div></section>
+          <section class="m-doc-details" id="gab26d7e96749023ccc803a4b214076e11"><div>
+            <h3>
+              <span class="m-doc-wrap-bumper">int </span><span class="m-doc-wrap"><span class="m-doc-wrap-bumper"><a href="#gab26d7e96749023ccc803a4b214076e11" class="m-doc-self">memcmp</a>(</span><span class="m-doc-wrap">const void* first,
+              const void* second,
+              int bytes)</span></span>
+              <div class="m-doc-include m-code m-inverted m-text-right"><span class="cp">#include</span> <a class="cpf" href="bn__cstring_8h.html">&lt;bn_cstring.h&gt;</a></div>
+            </h3>
+            <p>Lexicographically compares the two given memory buffers.</p>
+            <table class="m-table m-fullwidth m-flat">
+              <thead>
+                <tr><th colspan="2">Parameters</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="width: 1%">first</td>
+                  <td>Pointer to the first memory buffer to compare.</td>
+                </tr>
+                <tr>
+                  <td>second</td>
+                  <td>Pointer to the second memory buffer to compare.</td>
+                </tr>
+                <tr>
+                  <td>bytes</td>
+                  <td>Number of bytes to examine.</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th>Returns</th>
+                  <td><code>0</code> if all bytes of the two buffers are equal, a positive value if the first differing byte in the first buffer is greater than the corresponding byte in the second buffer and otherwise a negative value.</td>
+                </tr>
+              </tfoot>
             </table>
           </div></section>
         </section>

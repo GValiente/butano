@@ -28,7 +28,7 @@ int memcmp(const void* lhs, const void* rhs, size_t count)
 
                 ++a;
                 ++b;
-                --alignment;
+                alignment = uintptr_t(a) % 4;
                 --count;
             }
 
@@ -37,14 +37,16 @@ int memcmp(const void* lhs, const void* rhs, size_t count)
                 auto a_int = reinterpret_cast<const int*>(a);
                 auto b_int = reinterpret_cast<const int*>(b);
 
-                if(int result = *a_int - *b_int)
+                if(*a_int == *b_int)
                 {
-                    return result;
+                    a += 4;
+                    b += 4;
+                    count -= 4;
                 }
-
-                a += 4;
-                b += 4;
-                count -= 4;
+                else
+                {
+                    break;
+                }
             }
         }
     }

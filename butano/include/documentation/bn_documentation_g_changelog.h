@@ -12,6 +12,11 @@
  * @tableofcontents
  *
  *
+ * @section changelog_21_11_1 21.11.1 (next release)
+ *
+ * `memcmp` fixed (thanks FellpsH!).
+ *
+ *
  * @section changelog_21_11_0 21.11.0
  *
  * * <a href="https://github.com/stuij/apex-audio-system">AAS</a> supports up to 16 channels.

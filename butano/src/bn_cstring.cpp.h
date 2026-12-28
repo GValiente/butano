@@ -5,6 +5,7 @@
 
 #include "bn_cstring.h"
 
+#include <cstring>
 #include "bn_assert.h"
 #include "../hw/include/bn_hw_memory.h"
 
@@ -34,6 +35,15 @@ void memclear(void* destination, int bytes)
     BN_BASIC_ASSERT(destination, "Destination is null");
 
     hw::memory::set_bytes(0, bytes, destination);
+}
+
+int memcmp(const void* first, const void* second, int bytes)
+{
+    BN_BASIC_ASSERT(first, "First pointer is null");
+    BN_BASIC_ASSERT(second, "Second pointer is null");
+    BN_ASSERT(bytes >= 0, "Invalid bytes: ", bytes);
+
+    return ::memcmp(first, second, bytes);
 }
 
 }

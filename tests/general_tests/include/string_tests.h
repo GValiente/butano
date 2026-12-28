@@ -6,8 +6,8 @@
 #ifndef STRING_TESTS_H
 #define STRING_TESTS_H
 
-#include <cstring>
 #include "bn_string.h"
+#include "bn_cstring.h"
 #include "tests.h"
 
 class string_tests : public tests
@@ -39,10 +39,8 @@ public:
         alignas(4) const char a[] = "XABCDE";
         alignas(4) const char b[] = "YABCDE";
         alignas(4) const char c[] = "XABCZZ";
-        size_t n = 5;
-
-        BN_ASSERT(memcmp(a + 1, b + 1, n) == 0);
-        BN_ASSERT(memcmp(a + 1, c + 1, n) != 0);
+        BN_ASSERT(bn::memcmp(a + 1, b + 1, 5) == 0);
+        BN_ASSERT(bn::memcmp(a + 1, c + 1, 5) != 0);
     }
 };
 

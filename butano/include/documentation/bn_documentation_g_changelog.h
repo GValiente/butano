@@ -12,7 +12,7 @@
  * @tableofcontents
  *
  *
- * @section changelog_21_12_0 21.12.0 (next release)
+ * @section changelog_21_12_0 21.12.0
  *
  * * bn::memcmp added.
  * * `memcmp` fixed (thanks FellpsH!).
